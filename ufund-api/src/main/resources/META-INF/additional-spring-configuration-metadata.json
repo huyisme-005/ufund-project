@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "needs.file",
+      "type": "java.lang.String",
+      "description": "A description for 'needs.file'"
+    },
+    {
+      "name": "users.file",
+      "type": "java.lang.String",
+      "description": "A description for 'users.file'"
+    }
+  ]
+}

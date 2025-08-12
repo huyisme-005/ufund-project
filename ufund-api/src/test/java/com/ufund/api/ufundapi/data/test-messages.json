@@ -1,0 +1,20 @@
+[
+    {
+      "id": 99,
+      "user": "Sugar",
+      "content": "View Message List",
+      "toUser": false
+    },
+    {
+        "id": 100,
+        "user": "Butter",
+        "content": "Edit Message List",
+        "toUser": false
+    },
+    {
+      "id": 101,
+      "user": "Lettuce",
+      "content": "Delete Message List",
+      "toUser": false
+    }
+  ]

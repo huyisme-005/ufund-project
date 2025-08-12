@@ -1,0 +1,91 @@
+<h2>Cupboard</h2>
+
+<div>
+    <label for="new-need">Need name: </label>
+    <input id="new-need" #needName />
+    <br>
+    <label for="new-need">Need priority: </label>
+    <input type="number" id="new-need" #needPriority />
+        <br>
+    <label for="new-need">Need quantity: </label>
+    <input type="number" id="new-need" #needQuantity />
+    <br>
+<label for="new-need">Need cost: </label>
+    <input type="number" id="new-need" #needCost />
+    <br>
+    
+
+    <!-- (click) passes input value to add() and then clears the input -->
+    <button type="button" class="add-button" (click)="add(needName.value, needPriority.value, needCost.value, needQuantity.value); 
+        needName.value=''; needPriority.value=''; needCost.value=''; needQuantity.value=''"> 
+        Add need
+    </button>
+</div>
+
+
+<div>
+  <label for="sort-by">Sort by: </label>
+  <select id="sort-by" (change)="sortNeeds($event)">
+    <option value="name">Name</option>
+    <option value="priority">Priority</option>
+    <option value="quantity">Quantity</option>
+    <option value="cost">Cost</option>
+  </select>
+</div>
+
+<div>
+  <label for="search-term">Search needs: </label>
+  <input id="search-term" #searchTerm />
+  <button type="button" class="search-button" (click)="searchNeeds(searchTerm.value)">Search</button>
+</div>
+
+
+
+
+  <ul class="needs">
+    <li *ngFor="let need of filteredNeeds">
+      <a routerLink="/detail/{{need.id}}">
+        <span class="badge"></span> {{need.name}}
+      </a>
+
+      <div>
+      <strong>Name:</strong> {{need.name}}
+    </div>
+    <div>
+      <strong>Priority:</strong> {{need.priority}}
+    </div>
+    <div>
+      <strong>Quantity:</strong> {{need.quantity}}
+    </div>
+    <div>
+      <strong>Cost:</strong> {{need.cost}}
+    </div>
+
+    <button *ngIf="editingNeed != need" type="button" (click)="expandSpace(need)">Update Need</button>
+    <button *ngIf="editingNeed == need" type="button" (click)="expandSpace(need)">Cancel</button>
+
+    <div *ngIf="editingNeed == need">
+      <div id="expandingArea">
+        <form #needForm="ngForm" (ngSubmit)="onSubmit(needForm)">
+
+        <label for="new-need">Name: </label>
+        <input id="new-need" [(ngModel)]="tempEditingNeed.name" name="name" required #name="ngModel"/>
+        <br/>
+        <label for="new-need">Need priority: </label>
+        <input id="new-need" [(ngModel)]="tempEditingNeed.priority" name="priority" type="number"/>
+        <br>
+        <label for="new-need">Need quantity: </label>
+        <input id="new-need" [(ngModel)]="tempEditingNeed.quantity" name="quantity" type="number"/>
+        <br>
+        <label for="new-need">Need cost: </label>
+        <input id="new-need" [(ngModel)]="tempEditingNeed.cost" name="cost" type="number"/>
+        <br>
+        <button type="submit" class="update" title="update need" [disabled]="needForm.invalid">Update</button>
+
+      </form>
+      </div>
+    </div>
+    
+    <button type="button" class="delete" title="delete need" (click)="deleteNeed(need)">Delete</button>
+    </li>
+  </ul>

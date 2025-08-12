@@ -1,0 +1,25 @@
+<!-- login.component.html -->
+<h1>Login</h1>
+<body>
+    <div class = "glass-container">
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+            <!-- Username Input with two-way data binding -->
+            <label for="username">Username: </label>
+            <input type="text" id="username" name="username" [(ngModel)]="username" required #usernameInput="ngModel">
+            <label for="password">Password: </label>
+            <input type="password" id="password" name="password" [(ngModel)]="password" required #passwordInput="ngModel">
+            <!-- Makes a blank line between the username input and the submit button -->
+            <div class="line-container">
+                <!-- Submit Button that is disabled until the form is valid -->
+                <button type="submit" [disabled]="!loginForm.valid || !username || !password">Login</button>
+            </div>
+        </form>
+        <div class="spacebetween"></div>
+            <button (click)="onCreate()" class="create-account">Create Account</button>
+        <div *ngIf="error" class="error-message">
+            {{ error }}
+        </div>
+    </div>
+</body>
+<!-- Error message display if login fails -->
+

@@ -1,0 +1,11 @@
+<!--
+<h1>{{title}}</h1>
+<nav>
+    <a routerLink="/needs">Needs</a>
+</nav>
+-->
+
+<div *ngIf="showLogoutButton" class="logout-button-container">
+    <button (click)="logout()">Logout</button>
+</div>
+<router-outlet></router-outlet>

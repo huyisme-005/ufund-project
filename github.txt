@@ -1,0 +1,44 @@
+commit d371bd6efb31025328ce8a95028048ce32c12d66
+Author: Toby Prescott <tkp9690@rit.edu>
+Date:   Tue Feb 11 19:38:59 2025 -0500
+
+    Added meeting times
+
+commit 33dc38eb9d2a08a009eef2dff2a4d7e0a7f558fa
+Author: TerrificTing <jting200@yahoo.com>
+Date:   Tue Feb 11 19:37:40 2025 -0500
+
+    Chnaged Team to Team 1a Section 5
+
+commit 6932ca101d43ee3cf96b51351d843c925cbe703a
+Author: Kosmo Sarigiannis <kosmosarigiannis@gmail.com>
+Date:   Tue Feb 11 19:35:16 2025 -0500
+
+    Added Sarigiannis
+
+commit f83fc917d0a7b97ba83431fca027e113e9c9dbcf
+Merge: f8e69f1 069bfec
+Author: Kosmo Sarigiannis <kosmosarigiannis@gmail.com>
+Date:   Tue Feb 11 19:30:43 2025 -0500
+
+    Merge branch 'main' of https://github.com/RIT-SWEN-261-05/team-project-team-1a
+
+commit f8e69f102ffbf2665e18199af7cc43125a02e41b
+Author: Kosmo Sarigiannis <kosmosarigiannis@gmail.com>
+Date:   Tue Feb 11 19:28:32 2025 -0500
+
+    Added Names
+
+commit 069bfec5799687496f3892acc5b4b8083b001be1
+Author: hl9082 <156029161+hl9082@users.noreply.github.com>
+Date:   Tue Feb 11 19:25:50 2025 -0500
+
+    Update README.md
+    
+    Welcome abroad, fellas! Let's deliver some BANGER!
+
+commit e6956050ed8247478b6c1899c2ad3e6d0aa56823
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Tue Feb 11 02:16:24 2025 +0000
+
+    Initial commit

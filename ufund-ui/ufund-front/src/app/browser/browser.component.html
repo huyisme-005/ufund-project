@@ -1,0 +1,33 @@
+<h2>Needs</h2>
+
+<div id="search-component">
+  <label for="search-box">Need Search: </label>
+  <input #searchBox id="search-box" (input)="search(searchBox.value)" />
+
+  <div>
+    <label for="sort-by">Sort by: </label>
+    <select id="sort-by" (change)="sortNeeds($event)">
+      <option value="name">Name</option>
+      <option value="priority">Priority</option>
+      <option value="quantity">Quantity</option>
+      <option value="cost">Cost</option>
+    </select>
+  </div>
+
+  <ul class="search-result">
+    <li *ngFor="let need of sortedNeeds" >
+        <span class="badge"></span> {{need.name}}
+      <div>
+        <strong>Priority:</strong> {{need.priority}}
+      </div>
+      <div>
+        <strong>Quantity:</strong> {{need.quantity}}
+      </div>
+      <div>
+        <strong>Cost:</strong> {{need.cost}}
+      </div>
+      <button type="button" class="add" title="add need"
+      (click)="addNeed(need)">Add</button>
+    </li>
+  </ul>
+</div>

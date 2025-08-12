@@ -1,0 +1,46 @@
+<h2>Messages</h2>
+<ul class="messages">
+    <div>
+        <label for="messageContent">Send a message: </label>
+        <input id="messageContent" type="text" name="messageContent" [(ngModel)]="messageContent" required #messageContentInput="ngModel"/>
+        <div *ngIf="isManager">
+            <label for="sendToUser">Enter Username: </label>
+            <input id="sendToUser" type="text" name="sendToUser" [(ngModel)]="sendToUser" required #sendToUserInput="ngModel"/>
+            <button type="button" (click)="createMessageManager(messageContent, sendToUser)" [disabled]="!messageContent || !sendToUser">SEND TO USER</button>
+            {{ error }}
+        </div>
+        <div *ngIf="!isManager">
+            <button type="button" class="create-message" (click)="create(messageContent)" [disabled]="!messageContent">Send</button>
+        </div>
+    </div>  
+    <div *ngIf="isManager">
+        <div>
+            <label for="searchTerm">Search by Username: </label>
+            <input type="text" id="searchTerm" name="searchTerm" [(ngModel)]="searchTerm" required #searchTermInput="ngModel"/>
+            <button type="button" class="search-button" (click)="searchHelper(searchTerm)">Search</button>
+        </div>  
+    </div>
+    <ng-container *ngFor="let message of filteredMessages">
+        <li *ngIf="isManager">
+            <a>
+                <span class="badge"></span>{{ message.toUser ? 'To: ' : 'From: ' }} {{message.user}} 
+            </a>
+            <div>
+                <div [ngClass]="{ 'message-left': message.toUser, 'message-right': !message.toUser }">
+                    {{message.content}}
+                </div>
+            </div>
+            <br>
+        </li>
+
+        <li *ngIf="!isManager && message.user == userName">
+            <a>
+                <span class="badge"></span> {{ message.toUser ? 'From: Admin' : 'To: Admin' }}
+            </a>
+            <div [ngClass]="{ 'message-left': message.toUser, 'message-right': !message.toUser }">
+                {{ message.content }}
+                </div>
+            <br>
+        </li>
+    </ng-container>
+</ul>

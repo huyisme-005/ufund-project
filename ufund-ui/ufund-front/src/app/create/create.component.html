@@ -1,0 +1,19 @@
+<h1>Create Account</h1>
+<body>
+    <div class = "glass-container">
+        <div>
+            <label for="username">Username: </label>
+            <input type="text" [(ngModel)]="newUsername" required/>
+            <div class="spacebetween"></div>
+            <label for="username">Password: </label>
+            <input type="text" [(ngModel)]="newPassword" required/>
+            <div class="spacebetween"></div>
+                <button (click)="onCreateAccount()" [disabled]="!newUsername || !newPassword">Create Account</button>
+            <div class="spacebetween"></div>
+                <button (click)="onBacktoLogin()">Already Have an Account</button>
+        </div>
+        <div *ngIf="error" class="error-message">
+            {{ error }}
+        </div>
+    </div>
+</body>

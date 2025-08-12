@@ -1,0 +1,24 @@
+<h2>Funding Basket</h2>
+
+<div *ngIf="basket">
+    <ul>
+        <li *ngFor="let need of basket">
+          {{ need.name }} - {{ need.cost | currency }}
+          <div>
+            <strong>Quantity:</strong> 
+            {{ need.quantitySelected }} 
+            <button (mousedown)="startDecrement(need)" (mouseup)="stopChange()" (mouseleave) = "stopChange()" [disabled]="need.quantitySelected <= 1" >-</button>
+            <button (mousedown)="startIncrement(need)" (mouseup)="stopChange()" (mouseleave) = "stopChange()" [disabled]="need.quantitySelected == need.quantity">+</button>
+         </div>
+          <div>
+            <strong>Total Cost:</strong> {{ need.cost * need.quantitySelected | currency }}
+          </div>
+          <button (click)="removeNeed(need.id)">Remove</button>
+        </li>
+      </ul>
+      <div>
+        <strong>Total Cost of Basket:</strong> {{ getTotalCost() | currency }}
+      </div>
+      <button (click)="clearBasket()">Clear Basket</button>
+      <button (click)="checkout()">Checkout</button>
+</div>
